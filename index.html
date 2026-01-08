@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spesial Untukmu ❤️</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- CSS GAYA --- */
+      :root {
+        --pink-utama: #ece5e7;
+        --pink-tua: #cf5b71;
+        --teks-coklat: #725141;
+      }
+
+      body {
+        /* GANTI BAGIAN BACKGROUND INI */
+        background-image: url("bgpink.jpg"); /* Ganti nama file fotonya */
+        background-size: cover; /* Supaya foto full layar */
+        background-position: center; /* Supaya foto pas di tengah */
+        background-repeat: no-repeat; /* Supaya foto ga berulang */
+
+        /* BAGIAN BAWAH JANGAN DIHAPUS (PENTING BUAT TATA LETAK) */
+        font-family: "Gaegu", cursive;
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        color: var(--teks-coklat);
+      }
+      /* --- BAGIAN INTRO VIDEO --- */
+      #intro-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        z-index: 999; /* Paling depan */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 1s ease-out;
+      }
+
+      /* Agar video full screen dan di tengah */
+      #intro-video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        width: auto;
+        height: auto;
+        transform: translate(-50%, -50%);
+        object-fit: cover; /* Memastikan video menutupi layar */
+        opacity: 0.7; /* Sedikit transparan biar tombol kelihatan */
+      }
+
+      .btn-start {
+        position: relative;
+        z-index: 1000;
+        background-color: rgba(230, 180, 180, 0.9);
+        color: var(--teks-coklat);
+        border: 3px solid var(--pink-tua);
+        padding: 15px 30px;
+        font-size: 2rem;
+        font-family: "Gaegu", cursive;
+        font-weight: bold;
+        border-radius: 50px;
+        cursor: pointer;
+        animation: pulseBtn 1.5s infinite;
+      }
+
+      /* --- BAGIAN SLIDER UTAMA --- */
+      .container {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        display: none; /* Disembunyikan dulu di awal */
+        /* Flex untuk memusatkan konten di layar */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0; /* Mulai dari transparan */
+        transition: opacity 1s ease-in;
+      }
+
+      .content-box {
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+        position: relative;
+        /* Agar elemen di dalamnya bisa diatur posisinya absolute */
+        height: 500px;
+      }
+
+      .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        /* Efek masuk dari bawah sedikit */
+        transform: translateY(50px) scale(0.9);
+        transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        pointer-events: none;
+      }
+
+      .slide.active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: all;
+      }
+
+      /* Variasi: Animasi elemen di dalam slide */
+      .slide.active h1 {
+        animation: popUp 0.8s 0.2s both;
+      }
+      .slide.active p {
+        animation: popUp 0.8s 0.4s both;
+      }
+      .slide.active img {
+        animation: popUp 0.8s 0s both, bounce 2s infinite 1s;
+      }
+
+      .slide.exit {
+        opacity: 0;
+        /* Efek keluar geser ke kiri */
+        transform: translateX(-100px) rotate(-5deg);
+      }
+
+      img {
+        width: 160px;
+        height: auto;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin: 10px 0;
+        font-weight: 700;
+      }
+      p {
+        font-size: 1.6rem;
+        margin: 5px 0;
+      }
+
+      /* Gaya Tombol Next dengan variasi hover */
+      .btn-next {
+        background-color: var(--pink-tua);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 1.5rem;
+        font-family: "Gaegu", cursive;
+        border-radius: 50px;
+        cursor: pointer;
+        margin-top: 30px;
+        box-shadow: 0 5px 0px #f8cdd5; /* Efek tombol 3D */
+        opacity: 0;
+        transform: scale(0.5);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: none;
+      }
+
+      .btn-next:hover {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0px #d46a7e;
+      }
+
+      .btn-next.show {
+        display: block;
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* --- ANIMASI --- */
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      @keyframes pulseBtn {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes popUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Kelas bantuan untuk menyembunyikan intro */
+      .hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      /* Kelas bantuan untuk memunculkan container utama */
+      .fade-in {
+        opacity: 1 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="intro-container">
+      <video id="intro-video" autoplay loop muted playsinline>
+        <source src="intro.mp4" type="video/mp4" />
+        Yah, browser kamu ga bisa puter videonya :(
+      </video>
+      <button class="btn-start" onclick="startWebsite()">
+        Klik Buat Mulai ✨
+      </button>
+    </div>
+
+    <div class="container" id="main-container">
+      <div class="content-box">
+        <div class="slide active" id="slide1">
+          <img
+            src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3eDh6emVteWU5NWowOGF1eTV3OTA4NWdqaG9rMHQ5OHVtNXkxbmp0ZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3ofT5ySFXZ01oJ7aoM/giphy.gif"
+            alt="Cute Bear"
+          />
+          <h1>Halo Sayangku! ❤️</h1>
+          <p>Aku ada kejutan kecil nih...</p>
+          <button class="btn-next" onclick="nextSlide(1)">Liat dong 👉</button>
+        </div>
+
+        <div class="slide" id="slide2">
+          <img
+            src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MHpyeTAzbjlxZ2xhOWd5bmRncGoyNW1nazl0bHozaXh0MnNhc210ZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/zXBnZniE1hmEC7hPRz/giphy.gif"
+            alt="Cute Cat"
+          />
+          <h1>Makasih Banyak Ya...</h1>
+          <p>Udah jadi pacar terbaik<br />buat aku ✨</p>
+          <button class="btn-next" onclick="nextSlide(2)">
+            Lanjut lagi 👉
+          </button>
+        </div>
+
+        <div class="slide" id="slide3">
+          <img
+            src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOWl5ZzZ4dG13eGZ5bm13Ynh4eW13Znh4eW13Znh4eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/26FLdmIp6wJr91JAI/giphy.gif"
+            alt="Love"
+          />
+          <h1>Aku Sayang Kamu!</h1>
+          <p>Jaga kesehatan terus ya<br />sayangnya aku 🥰</p>
+          <button class="btn-next" onclick="nextSlide(3)">I Love You ❤️</button>
+        </div>
+
+        <div class="slide" id="slide4">
+          <img
+            src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZzl5ZzZ4dG13eGZ5bm13Ynh4eW13Znh4eW13Znh4eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif"
+            alt="Hug"
+          />
+          <h1>Muach! 😘</h1>
+          <p>Hehe udah segitu aja.</p>
+          <p style="font-size: 1.2rem">(Jangan lupa senyum hari ini!)</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 1. FUNGSI MULAI WEBSITE (Transisi dari Video ke Slide)
+      function startWebsite() {
+        const intro = document.getElementById("intro-container");
+        const main = document.getElementById("main-container");
+        const video = document.getElementById("intro-video");
+
+        // Hilangkan intro
+        intro.classList.add("hidden");
+
+        // Stop video agar tidak membebani memori
+        setTimeout(() => {
+          video.pause();
+          intro.style.display = "none";
+        }, 1000); // Tunggu animasi hidden selesai
+
+        // Munculkan container utama
+        main.style.display = "flex";
+        // Sedikit delay biar efek fade-in jalan
+        setTimeout(() => {
+          main.classList.add("fade-in");
+          // Jalankan timer untuk slide pertama
+          startTimer("slide1");
+        }, 100);
+      }
+
+      // 2. FUNGSI TIMER TOMBOL (3 Detik)
+      function startTimer(slideId) {
+        const slide = document.getElementById(slideId);
+        // Cek apakah slide ada tombolnya (slide terakhir tidak ada)
+        if (slide) {
+          const btn = slide.querySelector(".btn-next");
+          if (btn) {
+            // Reset kondisi tombol dulu
+            btn.classList.remove("show");
+
+            // Set timer 3 detik
+            setTimeout(() => {
+              btn.classList.add("show");
+            }, 3000);
+          }
+        }
+      }
+
+      // 3. FUNGSI PINDAH SLIDE
+      function nextSlide(currentNum) {
+        const currentSlide = document.getElementById("slide" + currentNum);
+        const nextSlide = document.getElementById("slide" + (currentNum + 1));
+
+        if (nextSlide) {
+          // Slide sekarang keluar
+          currentSlide.classList.remove("active");
+          currentSlide.classList.add("exit");
+
+          // Slide berikutnya masuk
+          nextSlide.classList.add("active");
+
+          // Jalankan timer di slide berikutnya
+          startTimer("slide" + (currentNum + 1));
+        }
+      }
+    </script>
+  </body>
+</html>
